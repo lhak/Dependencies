@@ -17,7 +17,7 @@ using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 using Windows.Storage;
-using Windows.Storage.Pickers;
+using Microsoft.Windows.Storage.Pickers;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -102,14 +102,11 @@ namespace Dependencies
 
         private async void BinaryWorkingDirectoryChange_Click(object sender, RoutedEventArgs e)
         {
-            FolderPicker folderPicker = new FolderPicker();
+            FolderPicker folderPicker = new FolderPicker(Microsoft.UI.Win32Interop.GetWindowIdFromWindow(MainWindow.GetWindowHandle()));
 
             folderPicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
-            folderPicker.FileTypeFilter.Add("*");
 
-            WinRT.Interop.InitializeWithWindow.Initialize(folderPicker, MainWindow.GetWindowHandle());
-
-            StorageFolder folder = await folderPicker.PickSingleFolderAsync();
+            var folder = await folderPicker.PickSingleFolderAsync();
 
             if (folder == null)
                 return;
@@ -185,14 +182,11 @@ namespace Dependencies
 
 		private async void AddCommand_ExecuteRequested(XamlUICommand sender, ExecuteRequestedEventArgs args)
 		{
-			FolderPicker folderPicker = new FolderPicker();
+			FolderPicker folderPicker = new FolderPicker(Microsoft.UI.Win32Interop.GetWindowIdFromWindow(MainWindow.GetWindowHandle()));
 
 			folderPicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
-			folderPicker.FileTypeFilter.Add("*");
 
-			WinRT.Interop.InitializeWithWindow.Initialize(folderPicker, MainWindow.GetWindowHandle());
-
-			StorageFolder folder = await folderPicker.PickSingleFolderAsync();
+			var folder = await folderPicker.PickSingleFolderAsync();
 
 			if (folder == null)
 				return;
