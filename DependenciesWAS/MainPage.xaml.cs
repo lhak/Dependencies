@@ -23,7 +23,7 @@ using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 using Windows.Storage;
-using Windows.Storage.Pickers;
+using Microsoft.Windows.Storage.Pickers;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -164,20 +164,16 @@ namespace Dependencies
 
         private async void OpenItem_Click(SplitButton sender, SplitButtonClickEventArgs e)
         {
-            FileOpenPicker loadPicker = new FileOpenPicker();
+            FileOpenPicker loadPicker = new FileOpenPicker(Microsoft.UI.Win32Interop.GetWindowIdFromWindow(MainWindow.GetWindowHandle()));
 
             loadPicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
-            loadPicker.FileTypeFilter.Add("*");
 
-            WinRT.Interop.InitializeWithWindow.Initialize(loadPicker, MainWindow.GetWindowHandle());
-
-            StorageFile loadFile = await loadPicker.PickSingleFileAsync();
+            var loadFile = await loadPicker.PickSingleFileAsync();
 
             if (loadFile == null)
                 return;
 
             OpenNewDependencyWindow(loadFile.Path);
-
         }
 
         private void RecentItem_Click(object sender, RoutedEventArgs e)
